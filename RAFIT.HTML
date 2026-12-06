@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>𝐓𝐎𝐏. 𝙍 𝗧𝗘𝗔ม 𝐕𝐈𝐏 𝐑𝐀𝐒𝐈𝐘𝐀𝐍 𝐇𝐀𝐂𝐊</title>
+    
+    <link rel="me" href="https://www.blogger.com/profile/15382680588395067201" />
+    <meta name="google-adsense-platform-account" content="ca-host-pub-1556223355139109" />
+    <meta name="google-adsense-platform-domain" content="blogspot.com" />
+    
+    <script type="text/javascript">
+      window.adsbygoogle = window.adsbygoogle || [];
+      if (typeof adsbygoogle.requestNonPersonalizedAds === 'undefined') {
+        adsbygoogle.requestNonPersonalizedAds = 1;
+      }
+    </script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght=500;900&display=swap');
+        
+      body, html { 
+        margin: 0; 
+        padding: 0; 
+        height: 100%; 
+        overflow: hidden; 
+        font-family: 'Orbitron', sans-serif; 
+        background: #000; 
+      }
+
+      /* Background iFrame */
+      #bg-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        z-index: 0;
+      }
+
+      /* RGB Border Container */
+      #widget-container {
+        position: absolute;
+        top: 120px;
+        left: 20px;
+        width: 190px;
+        height: 310px; 
+        z-index: 9999;
+        touch-action: none;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Mode Selector Tabs */
+      .mode-selector {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-bottom: 8px;
+      }
+
+      .mode-btn {
+        background: rgba(10, 10, 10, 0.9);
+        border: 1px solid #333;
+        color: #888;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: 'Orbitron', sans-serif;
+        transition: all 0.3s ease;
+        width: 48%;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      }
+
+      .mode-btn.active {
+        border-color: #00FFCC;
+        color: #00FFCC;
+        text-shadow: 0 0 5px #00FFCC;
+        box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+      }
+
+      .inner-content {
+        width: 100%; 
+        height: 270px; 
+        background: rgba(10, 10, 10, 0.9);
+        border-radius: 20px; 
+        display: flex; 
+        flex-direction: column;
+        align-items: center; 
+        justify-content: space-around; 
+        padding: 12px; 
+        box-sizing: border-box;
+        position: relative; 
+        overflow: hidden;
+        border: 3px solid transparent;
+        background: linear-gradient(0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+        background-size: 100% 400%;
+        animation: rgb-rotate 3s linear infinite;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+      }
+
+      @keyframes rgb-rotate { 
+        0% { background-position: 0% 0%; } 
+        100% { background-position: 0% 100%; } 
+      }
+
+      /* Panel Background Video */
+      #panel-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1; 
+        pointer-events: none;
+        border-radius: 17px;
+      }
+
+      /* Login UI */
+      #login-page { 
+        position: absolute; 
+        width: 100%; 
+        height: 100%; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center; 
+        z-index: 10; 
+        background: rgba(0, 0, 0, 0.5); 
+        border-radius: 17px;
+        top: 0; 
+        left: 0;
+      }
+
+      #login-page input { 
+        width: 80%; 
+        padding: 10px; 
+        margin-bottom: 15px; 
+        border-radius: 10px; 
+        border: 1px solid #ff00ff; 
+        background: rgba(17, 17, 17, 0.85); 
+        color: #FFD700; 
+        text-align: center; 
+        font-family: 'Orbitron', sans-serif; 
+        outline: none; 
+        box-shadow: 0 0 8px rgba(255, 0, 255, 0.5);
+      }
+
+      #login-page button { 
+        background: linear-gradient(45deg, #FFD700, #FFA500); 
+        border: none; 
+        padding: 8px 20px; 
+        border-radius: 25px; 
+        font-weight: bold; 
+        cursor: pointer; 
+        color: #000; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      }
+
+      /* Hack Content */
+      #hack-widget { 
+        width: 100%; 
+        height: 100%; 
+        display: none; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: space-around; 
+        position: relative; 
+        z-index: 2; 
+      }
+
+      .user-title { 
+        color: #FFD700; 
+        font-size: 13px; 
+        font-weight: bold; 
+        letter-spacing: 1px; 
+        text-shadow: 0px 2px 5px #000, 0px 0px 8px #FFD700; 
+      }
+      
+      .signal-text {
+        font-size: 28px; 
+        font-weight: 900; 
+        text-transform: uppercase; 
+        letter-spacing: 2px; 
+        text-align: center; 
+        animation: bounce 1.5s infinite;
+        margin: 5px 0; 
+        text-shadow: 2px 2px 5px #000, -2px -2px 5px #000;
+      }
+      
+      .number-box {
+        font-size: 40px; 
+        font-weight: 900; 
+        color: #00FFCC;
+        text-shadow: 2px 2px 6px #000, -2px -2px 6px #000, 0 0 10px #00FFCC; 
+        margin-bottom: 5px;
+      }
+
+      @keyframes bounce { 
+        0%, 100% { transform: translateY(0); } 
+        50% { transform: translateY(-5px); } 
+      }
+
+      .timer-circle { 
+        width: 45px; 
+        height: 45px; 
+        border: 3px solid #FF00FF; 
+        border-radius: 50%; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        color: #fff; 
+        font-weight: bold; 
+        font-size: 16px; 
+        background: rgba(0, 0, 0, 0.6); 
+        box-shadow: 0 0 10px #FF00FF;
+      }
+
+      /* Error Matrix Overlay */
+      #error-overlay { 
+        position: absolute; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 100%; 
+        background: rgba(255, 0, 0, 0.2); 
+        display: none; 
+        z-index: 15; 
+        color: red; 
+        font-size: 7px; 
+        overflow: hidden; 
+        padding: 5px; 
+        word-break: break-all; 
+      }
+
+      .crash-effect { 
+        animation: shake 0.1s infinite !important; 
+      }
+
+      @keyframes shake { 
+        0% { transform: translate(1px, 1px); } 
+        50% { transform: translate(-1px, -1px); } 
+        100% { transform: translate(1px, -1px); } 
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Frame -->
+    <iframe id="bg-frame" src="https://deshclub2.com/#/register?invitationCode=58682167378"></iframe>
+
+    <!-- Overlay Floating Widget -->
+    <div id="widget-container">
+      <div class="mode-selector">
+        <div id="btn-30s" class="mode-btn active" onclick="changeMode('30s')">30 Sec</div>
+        <div id="btn-1m" class="mode-btn" onclick="changeMode('1m')">1 Min</div>
+      </div>
+
+      <div class="inner-content">
+        <video id="panel-video" autoplay loop muted playsinline preload="auto">
+          <source src="https://files.catbox.moe/8r744r.mp4" type="video/mp4" />
+          <source src="https://cdn.pixabay.com/video/2022/10/18/135390-761339890_tiny.mp4" type="video/mp4" />
+        </video>
+
+        <div id="error-overlay">
+          CRITICAL_ERROR_SYSTEM_HALTED_BY_NX_COMMUNITY_ACCESS_DENIED...
+        </div>
+
+        <!-- Login Form Panel -->
+        <div id="login-page">
+          <p id="status-text" style="color:#FFD700; font-size:11px; margin-bottom:10px; letter-spacing:2px; font-weight:bold; text-shadow: 0 0 5px #000;">
+            𝐓𝐎𝐏. 𝙍 𝗧𝗘𝗔🇲 𝐕𝐈𝐏 𝐑𝐀𝐒𝐈𝐘𝐀𝐍 𝐇𝐀𝐂𝐊
+          </p>
+          <input type="password" id="pass" placeholder="PASSWORD" />
+          <button onclick="checkLogin()">CONNECT</button>
+        </div>
+
+        <!-- Active Signal Widget -->
+        <div id="hack-widget">
+          <div class="user-title">𝐓𝐎𝐏. 𝙍 𝗧𝗘𝗔🇲 𝐕𝐈𝐏 𝐑𝐀𝐒𝐈𝐘𝐀𝐍 𝐇𝐀𝐂𝐊</div>
+          <div id="signal" class="signal-text">WAIT</div>
+          <div class="number-box" id="num-display">-</div>
+          <div class="timer-circle" id="timer">30</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const container = document.getElementById("widget-container");
+      const loginPage = document.getElementById("login-page");
+      const hackWidget = document.getElementById("hack-widget");
+      const statusText = document.getElementById("status-text");
+      const errorOverlay = document.getElementById("error-overlay");
+
+      let currentMode = '30s'; 
+
+      const pattern30s = [
+        "BIG","SMALL","BIG","SMALL","BIG","BIG","BIG","BIG","SMALL",
+        "BIG","BIG","SMALL","SMALL","SMALL","BIG","BIG","BIG","SMALL",
+        "BIG","BIG","SMALL","SMALL","BIG","SMALL","BIG","SMALL","BIG","SMALL","BIG","SMALL"
+      ];
+
+      const pattern1m = [
+        "BIG","SMALL","BIG","BIG","SMALL","SMALL","BIG","SMALL","BIG","SMALL",
+        "SMALL","BIG","SMALL","SMALL","BIG","BIG","SMALL","BIG","SMALL","BIG"
+      ];
+
+      const bigNumbers30s = [5, 7, 9, 6, 8];
+      const smallNumbers30s = [0, 2, 4, 1, 3];
+
+      const bigNumbers1m = [6, 8, 5, 9, 7];
+      const smallNumbers1m = [1, 3, 0, 4, 2];
+
+      // Auto-play background video fallback
+      window.addEventListener('load', () => {
+        const vid = document.getElementById("panel-video");
+        if (vid) {
+          vid.play().catch(err => {
+            console.log("Auto-play blocked by browser. User interaction required.");
+          });
+        }
+      });
+
+      function changeMode(mode) {
+        currentMode = mode;
+        document.getElementById('btn-30s').classList.remove('active');
+        document.getElementById('btn-1m').classList.remove('active');
+        
+        if (mode === '30s') {
+          document.getElementById('btn-30s').classList.add('active');
+        } else {
+          document.getElementById('btn-1m').classList.add('active');
+        }
+        update(); 
+      }
+
+      function checkLogin() {
+        if (document.getElementById("pass").value === "Sahin") {
+          loginPage.style.display = "none";
+          hackWidget.style.display = "flex";
+        } else { 
+          statusText.innerText = "ACCESS DENIED!";
+          container.classList.add("crash-effect");
+          errorOverlay.style.display = "block";
+          setTimeout(() => { 
+            window.location.href = "https://t.me/+zDMG6OFhIyExYzI9"; 
+          }, 2000);
+        }
+      }
+
+      // Touch & Mouse Drag Functionality
+      let isDragging = false; 
+      let offset = { x: 0, y: 0 };
+
+      const start = (e) => {
+        if (e.target.classList.contains('mode-btn')) return; 
+        isDragging = true;
+        const c = e.type.includes('touch') ? e.touches[0] : e;
+        offset.x = c.clientX - container.offsetLeft;
+        offset.y = c.clientY - container.offsetTop;
+      };
+
+      const move = (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const c = e.type.includes('touch') ? e.touches[0] : e;
+        
+        let x = c.clientX - offset.x;
+        let y = c.clientY - offset.y;
+
+        const minX = 0;
+        const minY = 0;
+        const maxX = window.innerWidth - container.offsetWidth;
+        const maxY = window.innerHeight - container.offsetHeight;
+
+        x = Math.max(minX, Math.min(x, maxX));
+        y = Math.max(minY, Math.min(y, maxY));
+
+        container.style.left = x + "px";
+        container.style.top = y + "px";
+      };
+
+      container.addEventListener("mousedown", start);
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", () => isDragging = false);
+      container.addEventListener("touchstart", start, { passive: false });
+      window.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", () => isDragging = false);
+
+      // Signal Update Engine
+      function update() {
+        const now = new Date();
+        const sec = now.getSeconds();
+        
+        let timerVal, pIndex, currentSignal;
+        const sig = document.getElementById("signal");
+        const numDisp = document.getElementById("num-display");
+
+        if (!sig || !numDisp) return;
+
+        if (currentMode === '30s') {
+          timerVal = 30 - (sec % 30);
+          const totalSec = (now.getHours() * 3600) + (now.getMinutes() * 60) + sec;
+          pIndex = Math.floor(totalSec / 30);
+          currentSignal = pattern30s[pIndex % pattern30s.length];
+        } else {
+          timerVal = 60 - sec;
+          pIndex = now.getMinutes() + (now.getHours() * 60); 
+          currentSignal = pattern1m[pIndex % pattern1m.length];
+        }
+
+        document.getElementById("timer").innerText = timerVal;
+
+        if (timerVal <= 3) {
+          sig.innerText = "LOADING";
+          sig.style.color = "#FFD700";
+          numDisp.innerText = "-";
+          numDisp.style.color = "#00FFCC";
+        } else {
+          sig.innerText = currentSignal;
+          
+          if (currentSignal === "BIG") {
+            sig.style.color = "#00FF66";
+            const bigIndex = pIndex % 5;
+            numDisp.innerText = (currentMode === '30s') ? bigNumbers30s[bigIndex] : bigNumbers1m[bigIndex];
+            numDisp.style.color = "#00FF66";
+          } else {
+            sig.style.color = "#FF3333";
+            const smallIndex = pIndex % 5;
+            numDisp.innerText = (currentMode === '30s') ? smallNumbers30s[smallIndex] : smallNumbers1m[smallIndex];
+            numDisp.style.color = "#FF3333";
+          }
+        }
+      }
+
+      setInterval(update, 1000); 
+      update();
+    </script>
+  </body>
+</html>
